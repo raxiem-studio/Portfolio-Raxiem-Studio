@@ -1,0 +1,360 @@
+/* Halaman "sedang dibangun" Raxiem Studio.
+   Sistem visual mengikuti gaya editor Raxiem: Deep Slate, Royal Blue, Sky Blue, Ice Blue,
+   Host Grotesk untuk judul, Plus Jakarta Sans untuk teks, label meta kecil di pojok, grain. */
+
+:root {
+  --royal: #0057ff;
+  --navy: #001a4d;
+  --sky: #4da3ff;
+  --ice: #e6f0ff;
+  --slate: #0d111d;
+  --white: #ffffff;
+  --muted: rgba(230, 240, 255, 0.68);
+  --faint: rgba(230, 240, 255, 0.42);
+  --line: rgba(230, 240, 255, 0.14);
+  --pad: clamp(20px, 4vw, 56px);
+  --display: 'Host Grotesk', system-ui, sans-serif;
+  --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--slate);
+  color: var(--white);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--royal);
+  color: var(--white);
+}
+
+.cs {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--pad);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- Langit ---------- */
+.cs-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.cs-glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(1200px, 130vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(0, 87, 255, 0.34), rgba(0, 26, 77, 0.28) 45%, transparent 75%);
+  pointer-events: none;
+}
+
+.cs-stars {
+  position: absolute;
+  inset: -40px;
+}
+
+.cs-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ice);
+  opacity: var(--dim);
+  animation: twinkle ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: var(--dim);
+  }
+  to {
+    opacity: 0.08;
+  }
+}
+
+/* Bintang jatuh */
+.cs-shoot {
+  position: absolute;
+  top: 12%;
+  left: 62%;
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 240, 255, 0.9), transparent);
+  transform: rotate(-24deg);
+  opacity: 0;
+  animation: shoot 9s ease-in 3s infinite;
+}
+
+.cs-shoot.is-late {
+  top: 26%;
+  left: 18%;
+  width: 90px;
+  animation-delay: 7.5s;
+  animation-duration: 13s;
+}
+
+@keyframes shoot {
+  0%,
+  92% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -260px 116px;
+  }
+}
+
+/* Planet di bawah */
+.cs-planet {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+
+.cs-planet-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max(180vw, 1500px);
+  aspect-ratio: 1;
+  translate: -50% clamp(-210px, -20vh, -120px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(77, 163, 255, 0.55), transparent 9%),
+    radial-gradient(circle at 50% 0%, rgba(0, 87, 255, 0.5), transparent 22%),
+    linear-gradient(180deg, var(--navy), var(--slate) 18%);
+  box-shadow:
+    0 -1px 0 rgba(77, 163, 255, 0.9),
+    0 -24px 80px rgba(0, 87, 255, 0.45),
+    0 -90px 220px rgba(0, 87, 255, 0.25);
+}
+
+/* Logomark yang melayang */
+.cs-float {
+  position: absolute;
+  left: 10%;
+  top: 24%;
+}
+
+.cs-float-bob {
+  animation: drift 9s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-14deg);
+  }
+  33% {
+    transform: translate(14px, -18px) rotate(-6deg);
+  }
+  66% {
+    transform: translate(-10px, -6px) rotate(-20deg);
+  }
+}
+
+.cs-float-btn {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cs-float-mark {
+  display: block;
+  width: clamp(44px, 5.5vw, 76px);
+  height: auto;
+  color: var(--royal);
+  filter: drop-shadow(0 0 18px rgba(0, 87, 255, 0.55));
+}
+
+/* Grain */
+.cs-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Label meta di pojok ---------- */
+.cs-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.cs-meta.is-top {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-meta.is-bottom {
+  position: relative;
+  padding-top: 14px;
+}
+
+/* ---------- Isi tengah ---------- */
+.cs-center {
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  padding-block: clamp(40px, 8vh, 96px) clamp(80px, 14vh, 160px);
+  text-align: center;
+}
+
+.cs-lockup {
+  width: clamp(150px, 16vw, 210px);
+  height: auto;
+  color: var(--white);
+}
+
+.cs-title {
+  margin: clamp(32px, 5vh, 52px) 0 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 6.6vw, 92px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.cs-title .w {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.cs-title .w + .w {
+  margin-left: 0.24em;
+}
+
+.cs-title .w > span {
+  display: inline-block;
+}
+
+.cs-title .is-accent {
+  color: var(--sky);
+}
+
+.cs-text {
+  max-width: 540px;
+  margin: clamp(20px, 3vh, 28px) 0 0;
+  text-wrap: pretty;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(28px, 4vh, 40px);
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid rgba(230, 240, 255, 0.5);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.cs-btn:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--slate);
+}
+
+.cs-btn.is-primary {
+  background: var(--royal);
+  border-color: var(--royal);
+}
+
+.cs-btn.is-primary:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--royal);
+}
+
+.cs-btn:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 640px) {
+  .cs-meta {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .cs-float {
+    left: 10%;
+    top: 18%;
+  }
+
+  .cs-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cs-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-star,
+  .cs-shoot,
+  .cs-float-bob {
+    animation: none;
+  }
+}
