@@ -8,8 +8,9 @@ if (MAINTENANCE) {
   // Mode "sedang dibangun": hanya memuat halaman pemberitahuan, bukan seluruh website.
   Promise.all([
     import('./maintenance/ComingSoon'),
-    import('@fontsource/host-grotesk/600.css'),
+    import('@fontsource/host-grotesk/500.css'),
     import('@fontsource/plus-jakarta-sans/400.css'),
+    import('@fontsource/plus-jakarta-sans/500.css'),
     import('@fontsource/plus-jakarta-sans/600.css'),
   ]).then(
     ([{ default: ComingSoon }]) => {
