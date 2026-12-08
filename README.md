@@ -2,6 +2,13 @@
 
 React (Vite) + GSAP + Lenis, di-deploy ke **Cloudflare Pages**. Konsep & art direction: lihat [CONCEPT.md](CONCEPT.md).
 
+## Mode "sedang dibangun" (aktif sekarang)
+Selama redesign, semua alamat menampilkan halaman pemberitahuan dengan animasi pembuka (`src/maintenance/`).
+- Logo diambil dari Google Drive: Asset Raxiem > 01. Logo > raxiem-logo-export (primary lockup).
+- Kontak di halaman ini diatur di `src/maintenance/config.js`.
+- Untuk menampilkan website lengkap lagi: set environment variable `VITE_MAINTENANCE=false`
+  (Cloudflare Pages > Settings > Environment variables, lalu deploy ulang).
+
 ## Jalankan lokal
 ```bash
 npm install
