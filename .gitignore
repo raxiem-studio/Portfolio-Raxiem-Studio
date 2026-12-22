@@ -4,3 +4,7 @@ dist
 .dev.vars
 .env
 .claude/settings.local.json
+
+# Python cache dari skill ui-ux-pro-max
+__pycache__/
+*.pyc
