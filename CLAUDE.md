@@ -27,6 +27,10 @@ Live: https://raxiemstudio.pages.dev/ (Cloudflare Pages, build `npm run build`, 
 - Jangan mengarang testimoni, angka hasil, atau nama client. Portofolio yang ada berlabel *Concept Project*.
 - Kontak resmi ada di `src/maintenance/config.js` (WhatsApp 628218283788, raxiemstudio@gmail.com, @raxiem.studio). Pakai satu sumber ini.
 
+## Commit & atribusi
+- JANGAN menambahkan baris `Co-Authored-By: Claude ...`, `Claude-Session: ...`, atau "Generated with Claude Code" di commit message maupun deskripsi PR. Pemilik repo tidak ingin Claude tercatat sebagai kontributor.
+- Commit message ditulis singkat dalam bahasa Indonesia, menjelaskan apa yang berubah dan alasannya.
+
 ## Cara kerja
 - Pakai skill yang relevan setiap kali (ui-consistency, frontend-design, vercel-react-best-practices, web-design-guidelines, systematic-debugging, verification-before-completion).
 - Kerjakan di branch `redesign/...`, bukan langsung di `main`. Cloudflare Pages membuat preview URL per branch.
